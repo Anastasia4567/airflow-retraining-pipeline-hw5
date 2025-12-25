@@ -26,10 +26,7 @@ def train_model():
 
 
 def evaluate_model(ti):
-    """
-    Метрика качества управляется через env, чтобы показать условный деплой.
-    Пример: EVAL_METRIC_VALUE=0.85
-    """
+ 
     metric_value = float(os.getenv("EVAL_METRIC_VALUE", "0.85"))
     print(f"Метрика качества: {metric_value}")
     ti.xcom_push(key="quality_metric", value=metric_value)
